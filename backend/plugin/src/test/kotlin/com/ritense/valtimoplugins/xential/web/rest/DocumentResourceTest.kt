@@ -16,7 +16,6 @@
 
 package com.ritense.valtimoplugins.xential.web.rest
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.domain.PluginConfigurationId
 import com.ritense.plugin.service.PluginService
 import com.ritense.resource.service.TemporaryResourceStorageService
@@ -45,6 +44,7 @@ import org.operaton.bpm.engine.RuntimeService
 import org.operaton.bpm.engine.runtime.MessageCorrelationBuilder
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
+import tools.jackson.databind.ObjectMapper
 import java.time.Clock
 import java.time.Instant
 import java.time.LocalDateTime

@@ -16,13 +16,13 @@
 
 package com.ritense.valtimoplugins.xential.plugin
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import com.ritense.plugin.PluginFactory
 import com.ritense.plugin.service.PluginService
 import com.ritense.valtimoplugins.xential.service.DocumentGenerationService
 import com.ritense.valtimoplugins.xential.service.OpentunnelEsbClient
 import com.ritense.valtimoplugins.xential.service.XentialSjablonenService
 import com.ritense.valueresolver.ValueResolverService
+import tools.jackson.databind.ObjectMapper
 
 class XentialPluginFactory(
     pluginService: PluginService,
