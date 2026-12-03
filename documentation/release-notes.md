@@ -2,6 +2,11 @@
 
 Overzicht van wijzigingen per versie van de Xential-plugin.
 
+## 3.0.0
+
+Vereist Valtimo 13.57.0 of hoger. De plugin is bijgewerkt naar Spring Boot 4 en Jackson 3 en werkt daardoor niet
+meer met eerdere Valtimo-versies.
+
 ## 2.5.7
 Het ophalen van de Xential-gebruikersnaam gebeurt nu binnen het bouwblok `xential-document-creatie` zelf, in plaats van dat deze als procesvariabele moet worden aangeleverd door het aanroepende proces. `xentialGebruikersId` is daarmee geen verplicht veld meer bij het starten van het bouwblok.
 

@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.xential.service
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.ritense.documentenapi.web.rest.dto.DocumentSearchRequest
 import com.ritense.valtimoplugins.xential.domain.FileFormat
 import com.ritense.valtimoplugins.xential.domain.XentialDocumentProperties
@@ -25,6 +23,8 @@ import com.ritense.zakenapi.service.ZaakDocumentService
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.data.domain.PageRequest
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.module.kotlin.convertValue
 import java.util.UUID
 
 @Suppress("UNUSED")
@@ -43,7 +43,8 @@ class XentialDocumentHelper(
             requireNotNull(documentProperties.fileFormat) {
                 "fileFormat is required"
             }
-            documentPropertiesMap["documentFilename"] = generateFilename(execution, documentProperties.xentialTemplateName, documentProperties.fileFormat.name)
+            documentPropertiesMap["documentFilename"] =
+                generateFilename(execution, documentProperties.xentialTemplateName, documentProperties.fileFormat.name)
         }
     }
 
@@ -56,7 +57,7 @@ class XentialDocumentHelper(
     private fun generateFilename(
         execution: DelegateExecution,
         xentialTemplateName: String,
-        fileFormat: String
+        fileFormat: String,
     ): String {
         zaakDocumentService
             .getInformatieObjectenAsRelatedFilesPage(
@@ -74,7 +75,7 @@ class XentialDocumentHelper(
                             } else {
                                 "pdf"
                             }
-                        return "${xentialTemplateName}-${totalExisting + 1}.$extension"
+                        return "$xentialTemplateName-${totalExisting + 1}.$extension"
                     }
             }
     }
