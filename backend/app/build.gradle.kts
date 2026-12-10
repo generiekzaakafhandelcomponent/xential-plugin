@@ -20,7 +20,7 @@ dependencies {
     }
 
     implementation(project(":backend:plugin"))
-    implementation("com.ritense.valtimoplugins:mTLS-SSLContext:1.0.1")
+    implementation("com.ritense.valtimoplugins:mTLS-SSLContext:3.0.0")
 }
 
 tasks.jar {

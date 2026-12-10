@@ -23,7 +23,7 @@ val openApiGeneratorPluginVersion: String by project
 val squareupMoshiVersion: String by project
 
 plugins {
-    id("org.openapi.generator") version "7.13.0"
+    id("org.openapi.generator") version "7.28.0"
 }
 
 dockerCompose {
@@ -47,7 +47,7 @@ dependencies {
     compileOnly("com.ritense.valtimo:documenten-api")
     compileOnly("com.ritense.valtimo:smartdocuments")
 
-    compileOnly("com.ritense.valtimoplugins:mTLS-SSLContext:1.0.1")
+    compileOnly("com.ritense.valtimoplugins:mTLS-SSLContext:3.0.0")
 
     compileOnly("org.springframework.boot:spring-boot-starter-webflux")
     compileOnly("org.springframework.boot:spring-boot-starter-data-jpa")
@@ -83,7 +83,7 @@ dependencies {
     testImplementation("com.ritense.valtimo:zaken-api")
     testImplementation("com.ritense.valtimo:documenten-api")
     testImplementation("com.ritense.valtimo:smartdocuments")
-    testImplementation("com.ritense.valtimoplugins:mTLS-SSLContext:1.0.1")
+    testImplementation("com.ritense.valtimoplugins:mTLS-SSLContext:3.0.0")
 
     testImplementation("org.mockito.kotlin:mockito-kotlin:$mockitoKotlinVersion")
     testImplementation("com.squareup.okhttp3:mockwebserver:$okhttpVersion")
@@ -97,8 +97,8 @@ apply(from = "gradle/publishing.gradle")
 
 openApiGenerate {
     generatorName = "kotlin"
-    inputSpec = "$rootDir/backend/plugin/src/main/resources/dcsg_xential.yaml"
-    outputDir = "${getLayout().buildDirectory.get()}/generated"
+    inputSpec.set("$rootDir/backend/plugin/src/main/resources/dcsg_xential.yaml")
+    outputDir.set("${getLayout().buildDirectory.get()}/generated")
     generateApiDocumentation = false
     generateApiTests = false
     generateModelDocumentation = false
@@ -108,7 +108,7 @@ openApiGenerate {
     modelPackage = "com.rotterdam.esb.xential.model"
     configOptions =
         mapOf(
-            "useSpringBoot3" to "true",
+            "useSpringBoot4" to "true",
             "library" to "jvm-spring-restclient",
             "serializationLibrary" to "jackson",
         )
