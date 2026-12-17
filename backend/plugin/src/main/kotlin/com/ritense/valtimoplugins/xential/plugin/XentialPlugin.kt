@@ -16,8 +16,6 @@
 
 package com.ritense.valtimoplugins.xential.plugin
 
-import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.module.kotlin.convertValue
 import com.ritense.plugin.annotation.Plugin
 import com.ritense.plugin.annotation.PluginAction
 import com.ritense.plugin.annotation.PluginActionProperty
@@ -38,8 +36,10 @@ import org.operaton.bpm.engine.delegate.DelegateExecution
 import org.springframework.web.client.RestClient
 import org.springframework.web.client.RestClientException
 import org.springframework.web.client.RestClientResponseException
+import tools.jackson.databind.ObjectMapper
+import tools.jackson.module.kotlin.convertValue
 import java.net.URI
-import java.util.*
+import java.util.UUID
 
 @Plugin(
     key = PLUGIN_KEY,
@@ -289,7 +289,7 @@ class XentialPlugin(
                     statusCode = (e as? RestClientResponseException)?.statusCode?.value()?.toString() ?: "503",
                     statusMessage =
                         (e as? RestClientResponseException)?.statusText ?: e.message
-                        ?: "Could not reach Xential",
+                            ?: "Could not reach Xential",
                 ),
             )
         }
@@ -356,7 +356,7 @@ class XentialPlugin(
                 value.startsWith("doc:") ||
                 value.startsWith("template:") ||
                 value.startsWith("pv:")
-            )
+        )
 
     private fun resolveValuesFor(
         execution: DelegateExecution,
